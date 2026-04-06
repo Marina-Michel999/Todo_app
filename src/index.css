@@ -1,0 +1,62 @@
+@import "tailwindcss";
+@plugin "daisyui";
+
+
+@theme{
+    --color-mainColor-50:  #F9FEFF;
+  --color-mainColor-100: #CCF5FB;
+  --color-mainColor-200: #99EAF7;
+  --color-mainColor-300: #66E0F3;
+  --color-mainColor-400: #33D5EE;
+  --color-mainColor-500: #03AED2; /* الأساسي */
+  --color-mainColor-600: #039DBD;
+  --color-mainColor-700: #028CA8;
+  --color-mainColor-800: #027B93;
+  --color-mainColor-900: #016A7E;
+  /* fonts: 'Indie Flower' , 'Permanent Marker' , 'Pacifico' , 'Open Sans' */
+  --font-mainTitle: 'Pacifico', cursive;
+  --font-title: 'Permanent Marker', cursive;
+  --font-paragraph: 'Open Sans', sans-serif;
+}
+
+@layer base{
+  body{
+    background-color: var(--color-mainColor-50);
+    font-family: var(--font-paragraph);
+  }
+  h1 {
+    font-size: clamp(28px, 5vw, 48px);
+    font-weight: 700;
+  }
+
+  h2 {
+    font-size: clamp(24px, 4vw, 36px);
+    font-weight: 600;
+  }
+
+  h3 {
+    font-size: clamp(20px, 3vw, 28px);
+    font-weight: 600;
+  }
+
+  p, a, span {
+    font-size: clamp(14px, 2vw, 18px);
+    line-height: 1.6;
+  }
+  a , span {
+        @apply inline-block;
+    }
+    button , a {
+        @apply cursor-pointer;
+    }
+        .form-control{
+        @apply px-4 py-2 border border-gray-200 rounded-md focus:outline-0 focus:border-mainColor-900;
+    }
+      .btn{
+        @apply px-4 py-2 rounded-lg bg-mainColor-700 text-white border border-mainColor-600 hover:bg-mainColor-500 hover:border-mainColor-400 transition-colors duration-200;
+    }
+    .page{
+        @apply min-h-screen pt-28;
+    }
+
+}
