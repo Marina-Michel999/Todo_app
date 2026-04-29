@@ -12,28 +12,33 @@ import Profile from './pages/Profile/Profile'
 
 function App() {
   const [tasks , setTasks] = useState(localStorage.getItem('tasks') && localStorage.getItem('tasks') !== 'undefined' ? JSON.parse(localStorage.getItem('tasks')) : [])
-  let routes = createBrowserRouter([{path:"" , element:<Layout/> , children:[
+  let routes = createBrowserRouter([
     {
-      path: '/',
-      element: <Home tasks={tasks} setTasks={setTasks} />
-    },
-    {
-      path: '/allTasks',
-      element: <AllTasks tasks={tasks} setTasks={setTasks} />
-    },
-    {
-      path: '/addTask',
-      element: <AddTask tasks={tasks} setTasks={setTasks} />
-    },
-    {
-      path: '/taskDetails/:id',
-      element: <TaskDetails tasks={tasks} setTasks={setTasks}  />
-    },
-    {
-      path: '/profile',
-      element: <Profile/>
+      path:"" , 
+      element:<Layout/> ,
+      children:[
+      {
+        path: '/',
+        element: <Home tasks={tasks} setTasks={setTasks} />
+      },
+      {
+        path: '/allTasks',
+        element: <AllTasks tasks={tasks} setTasks={setTasks} />
+      },
+      {
+        path: '/addTask',
+        element: <AddTask tasks={tasks} setTasks={setTasks} />
+      },
+      {
+        path: '/taskDetails/:id',
+        element: <TaskDetails tasks={tasks} setTasks={setTasks}  />
+      },
+      {
+        path: '/profile',
+        element: <Profile/>
+      }
+      ]
     }
-  ]}
 ])
 
 
@@ -46,6 +51,7 @@ function App() {
       <AllTasks tasks={tasks} setTasks={setTasks}></AllTasks> */}
       <RouterProvider router={routes}></RouterProvider>
       {/* <BrowserRouter router={routes}>
+      ,
         <Routes>
           <Route path='/' element={<Home></Home>}></Route>
           <Route path='/allTasks' element={<AllTasks tasks={tasks} setTasks={setTasks}></AllTasks>}></Route>

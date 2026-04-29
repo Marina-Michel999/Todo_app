@@ -3,7 +3,7 @@
 
 
 @theme{
-    --color-mainColor-50:  #F9FEFF;
+  --color-mainColor-50:  #F9FEFF;
   --color-mainColor-100: #CCF5FB;
   --color-mainColor-200: #99EAF7;
   --color-mainColor-300: #66E0F3;
@@ -15,7 +15,7 @@
   --color-mainColor-900: #016A7E;
   /* fonts: 'Indie Flower' , 'Permanent Marker' , 'Pacifico' , 'Open Sans' */
   --font-mainTitle: 'Pacifico', cursive;
-  --font-title: 'Permanent Marker', cursive;
+  /* --font-title: 'Permanent Marker', cursive; */
   --font-paragraph: 'Open Sans', sans-serif;
 }
 
@@ -35,14 +35,16 @@
   }
 
   h3 {
-    font-size: clamp(20px, 3vw, 28px);
+    font-size: clamp(16px, 3vw, 22px);
     font-weight: 600;
   }
 
-  p, a, span {
+  p, a, span , input , textarea {
     font-size: clamp(14px, 2vw, 18px);
     line-height: 1.6;
+    color: #333;
   }
+  
   a , span {
         @apply inline-block;
     }
